@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16324f">
+<title>Questionário Pré-Anestésico · AnestheMed</title>
+<meta property="og:title" content="Questionário Pré-Anestésico · AnestheMed">
+<meta property="og:description" content="Responda antes da sua consulta com a equipe de anestesia.">
+<style>
+:root{
+  --azul:#16324f; --azul2:#1f4e79; --teal:#0f8b8d; --teal-cl:#e6f4f4;
+  --fundo:#f4f6f8; --card:#fff; --txt:#1b2430; --sub:#5b6573; --borda:#d6dce3;
+  --erro:#c0392b; --erro-cl:#fdecea; --aviso:#7a5000; --aviso-cl:#fff4d6;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.45;color:var(--txt);background:var(--fundo)}
+header{background:var(--azul);color:#fff;padding:14px 18px 12px;position:sticky;top:0;z-index:5}
+header .lin{display:flex;justify-content:space-between;align-items:baseline;max-width:640px;margin:0 auto}
+header .marca{font-weight:700;letter-spacing:.3px;font-size:18px}
+header .sub{font-size:14px;opacity:.8}
+.prog{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin:10px auto 0;overflow:hidden;max-width:640px}
+.prog i{display:block;height:100%;width:0;background:#5fd3c6;transition:width .3s}
+main{max-width:640px;margin:0 auto;padding:16px 14px 130px}
+h1{font-size:26px;margin:8px 0 6px;color:var(--azul)}
+h2{font-size:23px;margin:2px 0 4px;color:var(--azul)}
+.passo{font-size:14px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.intro-p{color:var(--sub);margin:4px 0 10px;font-size:17px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:var(--r);padding:4px 16px;margin:12px 0}
+.campo{padding:16px 0;border-bottom:1px solid #eef1f4}
+.campo:last-child{border-bottom:0}
+.q{margin:0;font-weight:600}
+.q small{font-weight:400;color:var(--sub);font-size:15px}
+input[type=text],textarea{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid var(--borda);border-radius:10px;background:#fff;color:var(--txt);margin-top:8px;-webkit-appearance:none}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,139,141,.15)}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.op{flex:1 1 0;min-width:84px;min-height:50px;padding:10px 12px;font:inherit;font-size:17px;border:1.5px solid var(--borda);background:#fff;border-radius:10px;color:var(--txt);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ops.col{flex-direction:column}
+.ops.col .op{flex:1 1 auto;text-align:left;width:100%}
+.op.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.op.on.nao{background:var(--azul2);border-color:var(--azul2)}
+.det{margin-top:8px}
+.checks label{display:flex;gap:12px;align-items:center;padding:7px 0;font-size:17px}
+.checks input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--teal)}
+.campo.falta{background:var(--erro-cl);margin:0 -16px;padding:16px}
+.campo.falta .q{color:var(--erro)}
+.erro-msg{color:var(--erro);font-size:15px;margin-top:6px;font-weight:600}
+.nota{background:var(--aviso-cl);color:var(--aviso);border-radius:10px;padding:12px 14px;font-size:16px;margin:12px 0}
+.info{background:var(--teal-cl);color:#0b5f61;border-radius:10px;padding:12px 14px;font-size:16px;margin:12px 0}
+#barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borda);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+#barra .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.bt{flex:1;min-height:56px;font:inherit;font-size:18px;font-weight:700;border-radius:12px;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bt.pri{background:var(--teal);color:#fff}
+.bt.sec{background:#e9edf1;color:var(--azul);flex:0 0 34%}
+.bt.wa{background:#25d366;color:#fff}
+.bt.off{opacity:.45}
+.bt.cheio{width:100%;margin:8px 0}
+pre.prev{white-space:pre-wrap;word-wrap:break-word;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#f7f9fb;border:1px solid var(--borda);border-radius:10px;padding:12px;max-height:45vh;overflow:auto;margin:10px 0}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:16px;padding:14px 0}
+.consent input{width:26px;height:26px;margin-top:1px;flex:0 0 auto;accent-color:var(--teal)}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 4px}
+.link{background:none;border:0;color:var(--teal);font:inherit;font-size:16px;text-decoration:underline;padding:6px 0;cursor:pointer}
+.ok-ico{font-size:60px;text-align:center;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:22px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+.toast.show{opacity:.94}
+</style>
+</head>
+<body>
+<header>
+  <div class="lin"><span class="marca">AnestheMed</span><span class="sub" id="etapa">Questionário pré-anestésico</span></div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+<main id="app"></main>
+<div id="barra"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ===================== CONFIGURAÇÃO ===================== */
+var CONFIG = {
+  marca: 'AnestheMed',
+  // Número que recebe as respostas: DDI + DDD + número, só dígitos. Ex: '5542999999999'
+  // Se ficar vazio, o WhatsApp abre e o paciente escolhe o contato.
+  whatsapp: '',
+  versao: 'QPA2',
+  chave: 'qpa_anesthemed_v1'
+};
+
+/* ===================== PERGUNTAS ===================== */
+var SN = ['Sim','Não'];
+var SN3 = ['Sim','Não','Não sei'];
+var RESP = 'Pai, mãe ou responsável';
+function maior12(s){ var a=idadeAnos(s.nasc); return a===null || a>=12; }
+function adulto(){ var a=idadeAnos(S.nasc); return a===null || a>=18; }
+
+var PASSOS = [
+{ id:'dados', titulo:'Seus dados e a cirurgia', itens:[
+  {id:'respondente', tipo:'choice', q:'Quem está respondendo?', ops:['O próprio paciente', RESP], col:true},
+  {id:'resp_nome', tipo:'text', q:'Seu nome e parentesco com o paciente', ph:'Ex: Maria Souza, mãe', obrig:true, cond:function(s){return s.respondente===RESP;}},
+  {id:'nome', tipo:'text', q:'Nome completo do paciente', obrig:true},
+  {id:'nasc', tipo:'data', q:'Data de nascimento', obrig:true},
+  {id:'cpf', tipo:'num', inteiro:true, max:4, q:'Somente os 4 primeiros dígitos do CPF do paciente', ajuda:'Só os 4 primeiros, usados para localizar a ficha. Se não souber, deixe em branco', ph:'Ex: 1234'},
+  {id:'convenio', tipo:'text', q:'Convênio (plano de saúde)', ph:'Ex: Unimed, ou "particular"'},
+  {id:'sexo', tipo:'choice', q:'Sexo', ops:['Feminino','Masculino']},
+  {id:'peso', tipo:'num', q:'Peso (kg)', ph:'Ex: 72', obrig:true},
+  {id:'altura', tipo:'num', q:'Altura (cm)', ph:'Ex: 165', obrig:true},
+  {id:'cirurgia', tipo:'text', q:'Qual cirurgia você vai fazer?', ajuda:'Se não souber o nome, descreva com suas palavras', obrig:true},
+  {id:'data_cir', tipo:'data', anoCurto:true, ph:'dd/mm/aa', q:'Data da cirurgia', ajuda:'Ex: 12/12/26. Se ainda não souber, deixe em branco'},
+  {id:'cirurgiao', tipo:'text', q:'Nome do cirurgião'},
+  {id:'hospital', tipo:'text', q:'Hospital'}
+]},
+{ id:'doencas', titulo:'Problemas de saúde', intro:'Você tem ou já teve:', itens:[
+  {id:'has', tipo:'yn3', q:'Pressão alta', c:'HAS'},
+  {id:'dm', tipo:'yn3', q:'Diabetes', c:'DM', det:'Como controla? (comprimido, insulina, só dieta)'},
+  {id:'card', tipo:'yn3', q:'Problema no coração', ajuda:'Infarto, arritmia, sopro ou válvula, insuficiência cardíaca, stent, ponte de safena', c:'Cardiopatia', det:'Qual? Quando? Acompanha com cardiologista?'},
+  {id:'mp', tipo:'yn3', q:'Marca-passo ou cardiodesfibrilador implantado', c:'Marca-passo/CDI', det:'Qual aparelho? Quando foi a última revisão?'},
+  {id:'pulm', tipo:'yn3', q:'Asma, bronquite, enfisema ou outro problema no pulmão', c:'Pneumopatia', det:'Qual? Usa bombinha? Teve crise recente?'},
+  {id:'rim', tipo:'yn3', q:'Problema nos rins', c:'Nefropatia', det:'Qual? Faz hemodiálise?'},
+  {id:'fig', tipo:'yn3', q:'Problema no fígado', ajuda:'Hepatite, cirrose, gordura no fígado', c:'Hepatopatia', det:'Qual?'},
+  {id:'drge', tipo:'yn3', q:'Refluxo, azia frequente ou hérnia de hiato', c:'DRGE'},
+  {id:'tireo', tipo:'yn3', q:'Problema de tireoide', c:'Tireoidopatia', det:'Qual?'},
+  {id:'avc', tipo:'yn3', q:'AVC (derrame)', c:'AVC/AIT', det:'Quando? Ficou com alguma sequela?'},
+  {id:'neuro', tipo:'yn3', q:'Convulsão, epilepsia, doença neurológica ou muscular', c:'Neuro/muscular', det:'Qual?'},
+  {id:'tev', tipo:'yn3', q:'Trombose ou embolia', c:'TEV', det:'Quando? Ainda faz tratamento?'},
+  {id:'sang', tipo:'yn3', q:'Sangramento fora do normal', ajuda:'Manchas roxas fáceis, sangramento demorado depois de tirar dente ou em cortes', c:'Sangramento anormal', det:'Conte o que acontece'},
+  {id:'psiq', tipo:'yn3', q:'Ansiedade, depressão ou outro acompanhamento psiquiátrico', c:'Psiquiátrico', det:'Qual?'},
+  {id:'prematuro', tipo:'yn3', q:'A criança nasceu prematura?', c:'Prematuridade', det:'Com quantas semanas? Precisou de UTI ou de oxigênio?', cond:function(s){ var a=idadeAnos(s.nasc); return a!==null && a<12; }},
+  {id:'outras', tipo:'area', q:'Outra doença ou acompanhamento médico?', ajuda:'Se não tiver, deixe em branco'}
+]},
+{ id:'sono', titulo:'Sono e ronco', itens:[
+  {id:'ronco', tipo:'yn3', q:'Você ronca alto (dá para ouvir de outro cômodo)?', c:'Ronco alto'},
+  {id:'apneia_obs', tipo:'yn3', q:'Alguém já viu você parar de respirar enquanto dorme?', c:'Apneia presenciada'},
+  {id:'sonol', tipo:'yn3', q:'Sente muito sono ou cansaço durante o dia?', c:'Sonolência diurna'},
+  {id:'saos', tipo:'yn3', q:'Já teve diagnóstico de apneia do sono?', c:'SAOS diagnosticada', det:'Usa CPAP? Usa todas as noites?'}
+]},
+{ id:'sintomas', titulo:'Sintomas recentes', intro:'Nas últimas semanas, você teve:', itens:[
+  {id:'dor_peito', tipo:'yn3', q:'Dor ou aperto no peito', c:'Dor torácica', det:'Quando aparece? Com esforço? Quanto tempo dura?'},
+  {id:'dispneia', tipo:'yn3', q:'Falta de ar', c:'Dispneia', det:'Em repouso ou no esforço? Está piorando?'},
+  {id:'sincope', tipo:'yn3', q:'Desmaio ou quase desmaio', c:'Síncope/pré-síncope', det:'Quando? O que estava fazendo?'},
+  {id:'infec', tipo:'yn3', q:'Febre, gripe, tosse nova, catarro ou outra infecção', ajuda:'Nas últimas 4 semanas', c:'Infecção recente', det:'O que teve e quando? Já melhorou?'},
+  {id:'diarreia', tipo:'yn', q:'Diarreia ou vômitos nas últimas 2 semanas', c:'Diarreia/vômitos recentes', det:'Quando? Já melhorou?', cond:function(s){ var a=idadeAnos(s.nasc); return a!==null && a<12; }},
+  {id:'ps', tipo:'yn', q:'Foi ao pronto atendimento ou ficou internado nos últimos 3 meses?', c:'PA/internação recente', det:'Quando e por quê?'},
+  {id:'escada', tipo:'choice', q:'Consegue subir um andar de escada (uns 15 a 20 degraus) sem parar?', ops:['Sim, sem parar','Sim, mas preciso parar no meio','Não consigo'], col:true, c:'Escada (1 andar)', cond:function(s){ var a=idadeAnos(s.nasc); return a===null || a>=12; }, det:'O que dificulta? (cansaço, falta de ar, dor no peito, dor no joelho ou nas costas...)', detSe:['Sim, mas preciso parar no meio','Não consigo']}
+]},
+{ id:'remedios', titulo:'Remédios', aviso:'Não pare nem mude nenhum remédio por conta própria. O anestesista vai orientar você.', itens:[
+  {id:'meds', tipo:'yn', q:'Usa algum remédio, vitamina ou suplemento?', c:'Medicações', det:'Nome, dose e quantas vezes por dia. Ex:\nLosartana 50 mg – 1 de manhã\nMetformina 850 mg – 2x ao dia', grande:true, nota:'Se preferir, mande foto das caixas ou da receita na conversa do WhatsApp depois.'},
+  {id:'anticoag', tipo:'yn3', q:'Remédio para afinar o sangue', ajuda:'AAS (aspirina), clopidogrel, varfarina (Marevan), rivaroxabana (Xarelto), apixabana (Eliquis), dabigatrana (Pradaxa), edoxabana (Lixiana)', c:'Anticoag/antiagregante', det:'Qual, dose e dia da última dose'},
+  {id:'glp1', tipo:'yn3', q:'Injeção ou comprimido para emagrecer ou para diabetes', ajuda:'Ozempic, Wegovy, Mounjaro, Saxenda, Victoza, Trulicity, Rybelsus', c:'Agonista GLP-1/GIP', det:'Qual, dose e dia da última aplicação'},
+  {id:'sglt2', tipo:'yn3', q:'Remédio com nome terminado em "gliflozina"', ajuda:'Dapagliflozina (Forxiga, Xigduo), empagliflozina (Jardiance, Synjardy, Glyxambi)', c:'iSGLT2', det:'Qual e dia da última dose'},
+  {id:'insulina', tipo:'yn', q:'Usa insulina?', c:'Insulina', det:'Qual tipo, quantas unidades e em que horários'},
+  {id:'mudou', tipo:'yn', q:'Já parou ou mudou algum remédio por causa desta cirurgia?', c:'Mudança pré-op', det:'Qual remédio, desde quando e quem orientou'}
+]},
+{ id:'alergias', titulo:'Alergias', itens:[
+  {id:'alerg_med', tipo:'yn3', q:'Alergia ou reação a algum remédio?', c:'Alergia medicamentosa', det:'A qual remédio? O que aconteceu?'},
+  {id:'latex', tipo:'yn3', q:'Alergia a látex', ajuda:'Luva de borracha, balão de festa, preservativo', c:'Látex', det:'O que acontece?'},
+  {id:'alerg_outra', tipo:'yn3', q:'Alergia a esparadrapo, iodo, clorexidina ou outro antisséptico', c:'Adesivo/antisséptico', det:'A quê? O que aconteceu?'},
+  {id:'alerg_alim', tipo:'yn', q:'Alergia a algum alimento?', c:'Alimentar', det:'Qual?'}
+]},
+{ id:'cirurgias', titulo:'Cirurgias e anestesias anteriores', itens:[
+  {id:'cir_prev', tipo:'yn', q:'Já fez alguma cirurgia ou exame com anestesia?', ajuda:'Inclui cesárea, endoscopia, colonoscopia, dentista com sedação', c:'Cirurgias prévias', det:'Quais e em que ano, mais ou menos?'},
+  {id:'prob_anest', tipo:'yn3', q:'Teve algum problema durante ou depois da anestesia?', c:'Intercorrência anestésica', checks:['Reação alérgica','Enjoo ou vômito forte','Demora para acordar','Disseram que foi difícil colocar o tubo','Dor de cabeça forte depois de raquianestesia','Outro'], det:'Conte o que aconteceu'},
+  {id:'familia', tipo:'yn3', q:'Alguém da família teve reação grave à anestesia?', ajuda:'Febre muito alta, rigidez muscular ou morte inesperada durante cirurgia', c:'Hist. familiar', det:'Quem e o que aconteceu?'},
+  {id:'cinetose', tipo:'yn', q:'Costuma enjoar em viagem de carro, ônibus ou barco?', c:'Cinetose'}
+]},
+{ id:'habitos', titulo:'Boca, dentes e hábitos', itens:[
+  {id:'protese', tipo:'yn', q:'Usa dentadura ou prótese dentária removível?', c:'Prótese removível', det:'Em cima, embaixo ou as duas?'},
+  {id:'dente', tipo:'yn3', q:'Tem dente mole, quebrado ou implante recente?', c:'Dente mole/frágil', det:'Qual dente ou região?'},
+  {id:'boca', tipo:'yn3', q:'Tem dificuldade para abrir bem a boca ou para mexer o pescoço?', c:'Limit. abertura bucal/cervical', det:'Conte o que acontece'},
+  {id:'fumo', tipo:'choice', q:'Cigarro, palheiro ou vape', ops:['Nunca usei','Já usei, mas parei','Uso atualmente'], col:true, c:'Tabagismo', cond:maior12, det:'Quanto por dia e há quantos anos? Se parou, quando parou?', detSe:['Já usei, mas parei','Uso atualmente']},
+  {id:'alcool', tipo:'choice', q:'Bebida alcoólica', ops:['Não bebo','Às vezes / fim de semana','Quase todos os dias'], col:true, c:'Álcool', cond:maior12, det:'O que e quanto costuma beber?', detSe:['Quase todos os dias']},
+  {id:'drogas', tipo:'choice', q:'Maconha (cannabis) ou outras drogas', ajuda:'Essa informação é sigilosa e importante para sua segurança na anestesia.', ops:['Não','Sim'], c:'Cannabis/drogas', cond:maior12, det:'Qual, com que frequência e quando foi a última vez?', detSe:['Sim']},
+  {id:'gravidez', tipo:'choice', q:'Está grávida ou existe chance de gravidez?', ops:['Não','Sim','Não tenho certeza'], c:'Gravidez', det:'Se souber, data da última menstruação', detSe:['Sim','Não tenho certeza'],
+    cond:function(s){ var a=idadeAnos(s.nasc); return s.sexo==='Feminino' && a!==null && a>=10 && a<=55; }}
+]},
+{ id:'exames', titulo:'Exames e orientações', info:'📎 Depois de enviar este questionário, mande fotos ou PDFs dos exames e relatórios nessa mesma conversa do WhatsApp.', itens:[
+  {id:'exames', tipo:'yn', q:'Já fez exames para esta cirurgia?', ajuda:'Sangue, eletrocardiograma, raio-X, ecocardiograma...', c:'Exames', det:'Quais?'},
+  {id:'relatorio', tipo:'yn', q:'Tem relatório recente de cardiologista ou outro médico?', c:'Relatório médico', det:'De qual especialista?'},
+  {id:'orient', tipo:'yn', q:'Já recebeu alguma orientação sobre jejum ou sobre os remédios?', c:'Orientação prévia', det:'Qual foi a orientação e quem passou?'},
+  {id:'obs', tipo:'area', q:'Quer contar mais alguma coisa ou deixar uma pergunta para o anestesista?'}
+]}
+];
+
+var N = PASSOS.length;
+var P_REV = N + 1, P_FIM = N + 2;
+var ITEM = {};
+PASSOS.forEach(function(p){ p.itens.forEach(function(it){ ITEM[it.id]=it; }); });
+
+/* ===================== ESTADO ===================== */
+function carregar(){ try{ var j=localStorage.getItem(CONFIG.chave); if(j){ var o=JSON.parse(j); if(o&&typeof o==='object') return o; } }catch(e){} return {}; }
+function salvar(){ try{ localStorage.setItem(CONFIG.chave, JSON.stringify(S)); }catch(e){} }
+var tSave=null; function salvarDeb(){ clearTimeout(tSave); tSave=setTimeout(salvar,300); }
+
+var S = carregar();
+
+// Pré-preenchimento por link: ?nome=...&nasc=dd/mm/aaaa&cirurgia=...&data=...&cirurgiao=...&hospital=...
+(function(){
+  var q; try{ q=new URLSearchParams(location.search); }catch(e){ return; }
+  var urlNome=q.get('nome');
+  if(urlNome && S.nome && urlNome.trim().toLowerCase()!==String(S.nome).trim().toLowerCase()){ S={}; }
+  [['nome','nome'],['nasc','nasc'],['cirurgia','cirurgia'],['data','data_cir'],['cirurgiao','cirurgiao'],['hospital','hospital']].forEach(function(par){
+    var v=q.get(par[0]); if(v && !S[par[1]]) S[par[1]]=v.trim();
+  });
+  // Anestesista do dia: ?wa=5542999999999&dr=Flávio — as respostas voltam para o WhatsApp dele
+  var wa=(q.get('wa')||'').replace(/\D/g,''); if(wa.length>=10) S._wa=wa;
+  var dr=(q.get('dr')||'').trim(); if(dr) S._dr=dr;
+  salvar();
+})();
+
+/* ===================== UTILIDADES ===================== */
+function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function mascaraData(v){ var d=String(v).replace(/\D/g,'').slice(0,8), o=d.slice(0,2); if(d.length>2) o+='/'+d.slice(2,4); if(d.length>4) o+='/'+d.slice(4); return o; }
+function parseData(s, aceitaAnoCurto){
+  var m=/^(\d{2})\/(\d{2})\/(\d{4}|\d{2})$/.exec(String(s||'').trim()); if(!m) return null;
+  if(m[3].length===2 && !aceitaAnoCurto) return null;
+  var d=+m[1], mo=+m[2], y=(m[3].length===2 ? 2000+(+m[3]) : +m[3]), dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d) return null; return dt;
+}
+function idadeMeses(s){ var dt=parseData(s); if(!dt) return null; var h=new Date(); var m=(h.getFullYear()-dt.getFullYear())*12+(h.getMonth()-dt.getMonth()); if(h.getDate()<dt.getDate()) m--; return m>=0?m:null; }
+function idadeAnos(s){ var m=idadeMeses(s); return m===null?null:Math.floor(m/12); }
+function idadeTexto(s){ var m=idadeMeses(s); if(m===null) return ''; if(m<24) return m+(m===1?' mês':' meses'); return Math.floor(m/12)+' anos'; }
+function num(v){ var n=parseFloat(String(v||'').replace(',','.').replace(/[^\d.]/g,'')); return isFinite(n)?n:null; }
+function pesoNum(){ return num(S.peso); }
+function altNum(){ var a=num(S.altura); if(a===null) return null; if(a<3) a=a*100; return Math.round(a); }
+function calcIMC(){ var p=pesoNum(), a=altNum(); if(!p||!a) return null; return p/Math.pow(a/100,2); }
+function fmtN(n,c){ return (c?n.toFixed(c):String(Math.round(n*10)/10)).replace('.',','); }
+function fmtData(d){ function z(n){return (n<10?'0':'')+n;} return z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear(); }
+function agora(){ var d=new Date(); function z(n){return (n<10?'0':'')+n;} return z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes()); }
+function visivel(it){ return !it.cond || it.cond(S); }
+function precisaDet(it){ if(!it.det && !it.checks) return false; return (it.detSe||['Sim']).indexOf(S[it.id])>=0; }
+var tToast=null;
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tToast); tToast=setTimeout(function(){t.classList.remove('show');},2600); }
+
+/* ===================== TEXTO DE SAÍDA ===================== */
+function detDe(it){
+  var ex=[], chk=S[it.id+'_chk'], d=String(S[it.id+'_det']||'').trim();
+  if(chk && chk.length) ex.push(chk.join(', '));
+  if(d) ex.push(d);
+  return ex.join(' — ');
+}
+function linhaPos(it){ var d=detDe(it); if(!d) return '▸ '+it.c; return '▸ '+it.c+(d.indexOf('\n')>=0?':\n'+d:': '+d); }
+function blocoSN(itens){
+  var pos=[], ns=[], neg=[];
+  itens.forEach(function(it){
+    if(!visivel(it)) return;
+    var v=S[it.id];
+    if(v==='Sim') pos.push(linhaPos(it)); else if(v==='Não sei') ns.push(it.c); else if(v==='Não') neg.push(it.c);
+  });
+  if(ns.length) pos.push('? Não sabe: '+ns.join(', '));
+  if(neg.length) pos.push('Nega: '+neg.join(', '));
+  return pos;
+}
+function linhaChoice(it){ var v=S[it.id]; if(!v) return null; var d=String(S[it.id+'_det']||'').trim(); return it.c+': '+v+(precisaDet(it)&&d?' — '+d:''); }
+function itensDe(idPasso, filtro){ var p=PASSOS.filter(function(x){return x.id===idPasso;})[0]; return p.itens.filter(filtro||function(){return true;}); }
+function soSN(it){ return it.tipo==='yn'||it.tipo==='yn3'; }
+
+function stopBang(){
+  var pts=0, ns=[], idade=idadeAnos(S.nasc), imc=calcIMC();
+  [['ronco','S'],['sonol','T'],['apneia_obs','O'],['has','P']].forEach(function(x){ if(S[x[0]]==='Sim') pts++; else if(S[x[0]]==='Não sei') ns.push(x[1]); });
+  if(imc!==null && imc>35) pts++;
+  if(idade!==null && idade>50) pts++;
+  if(S.sexo==='Masculino') pts++;
+  return {pts:pts, ns:ns};
+}
+function apfel(){
+  var pts=0;
+  if(S.sexo==='Feminino') pts++;
+  if(S.fumo && S.fumo!=='Uso atualmente') pts++;
+  var nvpo=(S.prob_anest==='Sim' && (S.prob_anest_chk||[]).indexOf('Enjoo ou vômito forte')>=0);
+  if(nvpo || S.cinetose==='Sim') pts++;
+  return pts;
+}
+
+function gerarTexto(){
+  var L=[], add=function(a){ if(a===null||a===undefined) return; if(Array.isArray(a)) Array.prototype.push.apply(L,a); else L.push(a); };
+  var imc=calcIMC(), id=idadeTexto(S.nasc);
+  add('*QUESTIONÁRIO PRÉ-ANESTÉSICO*');
+  add('_'+CONFIG.marca+' · '+CONFIG.versao+' · '+agora()+(S._dr?' · Para: Dr(a). '+S._dr:'')+'_');
+  add('');
+  add('*IDENTIFICAÇÃO*');
+  add('Paciente: '+(S.nome||'—'));
+  add('Nasc.: '+(S.nasc||'—')+(id?' ('+id+')':'')+(S.sexo?' · '+S.sexo:''));
+  add('Peso: '+(pesoNum()?fmtN(pesoNum())+' kg':'—')+' · Altura: '+(altNum()?altNum()+' cm':'—')+(imc?' · IMC '+fmtN(imc,1):''));
+  add('Cirurgia: '+(S.cirurgia||'—'));
+  var cv=[]; var cpf=String(S.cpf||'').replace(/\D/g,'').slice(0,4); if(cpf) cv.push('CPF: '+cpf); if(String(S.convenio||'').trim()) cv.push('Convênio: '+String(S.convenio).trim());
+  if(cv.length) add(cv.join(' · '));
+  var l=[]; if(S.data_cir){ var dc=parseData(S.data_cir,true); l.push('Data: '+(dc?fmtData(dc):S.data_cir)); } if(S.cirurgiao) l.push('Cirurgião: '+S.cirurgiao); if(S.hospital) l.push('Hospital: '+S.hospital);
+  if(l.length) add(l.join(' · '));
+  if(S.respondente===RESP) add('Respondido por: '+(S.resp_nome||'responsável'));
+
+  add(''); add('*COMORBIDADES*');
+  add(blocoSN(itensDe('doencas',soSN)));
+  if(String(S.outras||'').trim()) add('▸ Outras: '+String(S.outras).trim());
+
+  add(''); add('*SONO*');
+  var sb=stopBang();
+  if(adulto()) add('STOP-Bang '+sb.pts+'/7 (sem circ. cervical'+(sb.ns.length?'; não sabe: '+sb.ns.join(','):'')+')');
+  add(blocoSN(itensDe('sono')));
+
+  add(''); add('*SINTOMAS RECENTES*');
+  add(blocoSN(itensDe('sintomas',soSN)));
+  if(visivel(ITEM.escada)) add(linhaChoice(ITEM.escada));
+
+  add(''); add('*MEDICAÇÕES*');
+  if(S.meds==='Sim'){ var dm=String(S.meds_det||'').trim(); add('Uso contínuo:'+(dm?'\n'+dm:' (não listou — pode enviar foto)')); }
+  else if(S.meds==='Não') add('Sem medicações de uso contínuo');
+  add(blocoSN(itensDe('remedios',function(it){return it.id!=='meds';})));
+
+  add(''); add('*ALERGIAS*');
+  add(blocoSN(itensDe('alergias')));
+
+  add(''); add('*CIRURGIAS / ANESTESIAS*');
+  add(blocoSN(itensDe('cirurgias')));
+  if(adulto()) add('Apfel '+apfel()+'/3 (sem contar opioide pós-op)');
+
+  add(''); add('*VIA AÉREA E HÁBITOS*');
+  add(blocoSN(itensDe('habitos',soSN)));
+  ['fumo','alcool','drogas','gravidez'].forEach(function(k){ if(visivel(ITEM[k])) add(linhaChoice(ITEM[k])); });
+
+  add(''); add('*EXAMES E ORIENTAÇÕES*');
+  add(blocoSN(itensDe('exames',soSN)));
+  if(String(S.obs||'').trim()){ add(''); add('*OBSERVAÇÕES DO PACIENTE*'); add(String(S.obs).trim()); }
+  return L.join('\n');
+}
+
+/* ===================== TELAS ===================== */
+var main=document.getElementById('app');
+
+function htmlItem(it){
+  var v=S[it.id];
+  var h='<div class="campo" data-campo="'+it.id+'"><p class="q">'+esc(it.q)+(it.ajuda?'<br><small>'+esc(it.ajuda)+'</small>':'')+'</p>';
+  if(it.tipo==='text'||it.tipo==='num'||it.tipo==='data'){
+    var extra = it.tipo==='num' ? (it.inteiro?' inputmode="numeric"':' inputmode="decimal"')+(it.max?' maxlength="'+it.max+'"':'') : it.tipo==='data' ? ' inputmode="numeric" maxlength="10"' : '';
+    var ph = it.ph || (it.tipo==='data' ? 'dd/mm/aaaa' : '');
+    h+='<input type="text" data-in="'+it.id+'"'+extra+' autocomplete="off" placeholder="'+esc(ph)+'" value="'+esc(v||'')+'">';
+  } else if(it.tipo==='area'){
+    h+='<textarea data-in="'+it.id+'" placeholder="'+esc(it.ph||'')+'">'+esc(v||'')+'</textarea>';
+  } else {
+    var ops = it.tipo==='yn' ? SN : it.tipo==='yn3' ? SN3 : it.ops;
+    h+='<div class="ops'+(it.col?' col':'')+'">';
+    ops.forEach(function(o){ h+='<button type="button" class="op'+(v===o?' on'+(o==='Não'?' nao':''):'')+'" data-op="'+it.id+'" data-val="'+esc(o)+'">'+esc(o)+'</button>'; });
+    h+='</div>';
+    if(precisaDet(it)){
+      h+='<div class="det">';
+      if(it.checks){
+        var marc=S[it.id+'_chk']||[];
+        h+='<div class="checks">';
+        it.checks.forEach(function(c){ h+='<label><input type="checkbox" data-chk="'+it.id+'" value="'+esc(c)+'"'+(marc.indexOf(c)>=0?' checked':'')+'> '+esc(c)+'</label>'; });
+        h+='</div>';
+      }
+      if(it.det) h+='<textarea data-in="'+it.id+'_det" placeholder="'+esc(it.det)+'"'+(it.grande?' style="min-height:150px"':'')+'>'+esc(S[it.id+'_det']||'')+'</textarea>';
+      if(it.nota) h+='<div class="info">'+esc(it.nota)+'</div>';
+      h+='</div>';
+    }
+  }
+  h+='<div class="erro-msg" hidden></div></div>';
+  return h;
+}
+
+function telaIntro(){
+  return '<h1>Olá! 👋</h1>'+
+    '<p>Somos da equipe de anestesia da <b>'+esc(CONFIG.marca)+'</b>'+(S._dr?'. Quem vai avaliar você é <b>Dr(a). '+esc(S._dr)+'</b>':'')+'. Para preparar sua consulta pré-anestésica, responda às perguntas a seguir. Leva de 5 a 10 minutos.</p>'+
+    '<div class="info">Se não souber alguma resposta, marque <b>"Não sei"</b> ou escreva "não sei". Suas respostas ficam guardadas neste celular até você enviar: se fechar, é só abrir o link de novo.</div>'+
+    '<div class="nota">⚠️ Não mude nem suspenda remédios por conta própria com base neste questionário.</div>'+
+    '<div class="nota">🚑 Este questionário não é para urgência. Se tiver dor no peito, falta de ar forte ou outro sintoma grave, procure um pronto atendimento.</div>';
+}
+function telaPasso(ps,p){
+  var h='<div class="passo">Etapa '+p+' de '+N+'</div><h2>'+esc(ps.titulo)+'</h2>';
+  if(ps.intro) h+='<p class="intro-p">'+esc(ps.intro)+'</p>';
+  if(ps.aviso) h+='<div class="nota">⚠️ '+esc(ps.aviso)+'</div>';
+  h+='<div class="card">'+ps.itens.filter(visivel).map(htmlItem).join('')+'</div>';
+  if(ps.info) h+='<div class="info">'+esc(ps.info)+'</div>';
+  return h;
+}
+function telaRevisao(){
+  var links=PASSOS.map(function(ps,i){ return '<button class="link" data-acao="ir:'+(i+1)+'">'+esc(ps.titulo)+'</button>'; }).join('');
+  return '<div class="passo">Última etapa</div><h2>Confira e envie</h2>'+
+    '<p class="intro-p">Este é o texto que vai para a equipe de anestesia. Se quiser corrigir algo, toque na etapa:</p>'+
+    '<div class="links">'+links+'</div>'+
+    '<pre class="prev">'+esc(gerarTexto())+'</pre>'+
+    '<label class="consent"><input type="checkbox" id="consent"'+(S.consent?' checked':'')+'> <span>Autorizo o envio destas informações de saúde à equipe de anestesia '+esc(CONFIG.marca)+', para uso exclusivo no meu atendimento.</span></label>'+
+    '<p class="intro-p">Ao tocar em <b>Enviar pelo WhatsApp</b>, a mensagem abre pronta. É só tocar no botão de enviar ➤ do WhatsApp.</p>'+
+    '<button class="link" data-acao="copiar">Prefere copiar o texto e colar você mesmo?</button>';
+}
+function telaFim(){
+  return '<div class="ok-ico">✅</div><h1 style="text-align:center">Quase pronto!</h1>'+
+    '<p>O WhatsApp deve abrir com a mensagem pronta. <b>Confira se tocou em enviar ➤.</b></p>'+
+    '<div class="info">📎 Agora mande nessa mesma conversa fotos ou PDFs dos <b>exames</b>, <b>receitas</b> e <b>relatórios médicos</b>.</div>'+
+    '<p>O anestesista vai revisar suas respostas com você na consulta. Obrigado!</p>'+
+    '<button class="bt wa cheio" data-acao="enviar">Abrir o WhatsApp de novo</button>'+
+    '<button class="bt sec cheio" data-acao="copiar">Copiar o texto</button>'+
+    '<button class="bt sec cheio" data-acao="editar">Corrigir alguma resposta</button>'+
+    '<p style="text-align:center"><button class="link" data-acao="limpar" id="btLimpar">Apagar respostas deste celular</button></p>';
+}
+
+function render(){
+  var p=S._passo||0;
+  if(p>P_FIM) p=P_FIM;
+  document.getElementById('progBar').style.width = Math.min(100, Math.round(p/(N+1)*100))+'%';
+  document.getElementById('etapa').textContent = (p>=1&&p<=N) ? 'Etapa '+p+' de '+N : 'Questionário pré-anestésico';
+  if(p===0) main.innerHTML=telaIntro();
+  else if(p<=N) main.innerHTML=telaPasso(PASSOS[p-1],p);
+  else if(p===P_REV) main.innerHTML=telaRevisao();
+  else main.innerHTML=telaFim();
+  renderBarra(p);
+}
+function renderBarra(p){
+  var b=document.getElementById('barra'), h='';
+  if(p===0) h='<button class="bt pri" data-acao="prox">Começar</button>';
+  else if(p<=N) h='<button class="bt sec" data-acao="volt">Voltar</button><button class="bt pri" data-acao="prox">'+(p===N?'Revisar':'Próximo')+'</button>';
+  else if(p===P_REV) h='<button class="bt sec" data-acao="volt">Voltar</button><button class="bt wa'+(S.consent?'':' off')+'" data-acao="enviar" id="btEnviar">Enviar pelo WhatsApp</button>';
+  b.style.display = h ? '' : 'none';
+  b.innerHTML = '<div class="in">'+h+'</div>';
+}
+
+/* ===================== VALIDAÇÃO ===================== */
+function validar(ps){
+  var primeiro=null;
+  ps.itens.forEach(function(it){
+    if(!visivel(it)) return;
+    var v=S[it.id], ok=true, msg='';
+    if(it.tipo==='yn'||it.tipo==='yn3'||it.tipo==='choice'){ if(!v){ ok=false; msg='Escolha uma opção'; } }
+    else if(it.obrig && !String(v||'').trim()){ ok=false; msg='Preencha este campo'; }
+    if(ok && it.tipo==='data' && String(v||'').trim()){
+      var dt=parseData(v, it.anoCurto);
+      if(!dt){ ok=false; msg=it.anoCurto?'Use o formato dd/mm/aa (ex: 12/12/26)':'Use o formato dd/mm/aaaa'; }
+      else if(it.id==='nasc' && (dt>new Date() || dt.getFullYear()<1900)){ ok=false; msg='Confira a data de nascimento'; }
+    }
+    if(ok && it.id==='cpf' && String(v||'').trim() && String(v).replace(/\D/g,'').length!==4){ ok=false; msg='Digite só os 4 primeiros dígitos'; }
+    if(ok && it.id==='peso'){ var pp=pesoNum(); if(!pp||pp<1||pp>350){ ok=false; msg='Informe o peso em kg (ex: 72)'; } }
+    if(ok && it.id==='altura'){ var a=altNum(); if(!a||a<40||a>230){ ok=false; msg='Informe a altura em cm (ex: 165)'; } }
+    var el=main.querySelector('[data-campo="'+it.id+'"]');
+    if(el){ el.classList.toggle('falta',!ok); var em=el.querySelector('.erro-msg'); if(em){ em.hidden=ok; em.textContent=msg; } }
+    if(!ok && !primeiro) primeiro=el;
+  });
+  if(primeiro){ try{ primeiro.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){ primeiro.scrollIntoView(); } toast('Falta responder algumas perguntas'); return false; }
+  return true;
+}
+
+/* ===================== AÇÕES ===================== */
+function irPara(p){ S._passo=p; salvar(); render(); window.scrollTo(0,0); }
+function enviar(){
+  if(!S.consent){ toast('Marque a autorização antes de enviar'); var c=document.getElementById('consent'); if(c) c.scrollIntoView({block:'center'}); return; }
+  var url='https://wa.me/'+String(S._wa||CONFIG.whatsapp||'').replace(/\D/g,'')+'?text='+encodeURIComponent(gerarTexto());
+  S._enviadoEm=new Date().toISOString(); irPara(P_FIM);
+  setTimeout(function(){ window.location.href=url; },250);
+}
+function copiar(){
+  var txt=gerarTexto();
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    toast(ok?'Texto copiado! Cole na conversa do WhatsApp.':'Não consegui copiar. Use o botão do WhatsApp.');
+  }
+  try{
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(function(){ toast('Texto copiado! Cole na conversa do WhatsApp.'); }, fallback); return; }
+  }catch(e){}
+  fallback();
+}
+var limparArmado=false;
+function acao(a){
+  var p=S._passo||0;
+  if(a==='prox'){ if(p>=1 && p<=N && !validar(PASSOS[p-1])) return; irPara(p+1); }
+  else if(a==='volt'){ irPara(Math.max(0,p-1)); }
+  else if(a.indexOf('ir:')===0){ irPara(parseInt(a.slice(3),10)||1); }
+  else if(a==='enviar'){ enviar(); }
+  else if(a==='copiar'){ copiar(); }
+  else if(a==='editar'){ irPara(P_REV); }
+  else if(a==='limpar'){
+    var b=document.getElementById('btLimpar');
+    if(!limparArmado){ limparArmado=true; if(b) b.textContent='Toque de novo para confirmar'; setTimeout(function(){ limparArmado=false; if(b) b.textContent='Apagar respostas deste celular'; },4000); return; }
+    limparArmado=false; S={}; try{ localStorage.removeItem(CONFIG.chave); }catch(e){}
+    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+    irPara(0); toast('Respostas apagadas');
+  }
+}
+
+/* ===================== EVENTOS ===================== */
+function onClick(e){
+  var b=e.target.closest('[data-op]');
+  if(b){
+    S[b.getAttribute('data-op')]=b.getAttribute('data-val'); salvar();
+    var y=window.pageYOffset; render(); window.scrollTo(0,y); return;
+  }
+  var a=e.target.closest('[data-acao]');
+  if(a) acao(a.getAttribute('data-acao'));
+}
+main.addEventListener('click',onClick);
+document.getElementById('barra').addEventListener('click',onClick);
+
+main.addEventListener('input',function(e){
+  var el=e.target, id=el.getAttribute('data-in');
+  if(!id) return;
+  var v=el.value, it=ITEM[id];
+  if(it && it.tipo==='data'){ var m=mascaraData(v); if(m!==v){ el.value=m; v=m; } }
+  if(it && it.inteiro){ var dd=v.replace(/\D/g,'').slice(0,it.max||99); if(dd!==v){ el.value=dd; v=dd; } }
+  S[id]=v; salvarDeb();
+  var c=el.closest('.campo'); if(c && c.classList.contains('falta')){ c.classList.remove('falta'); var em=c.querySelector('.erro-msg'); if(em) em.hidden=true; }
+});
+main.addEventListener('change',function(e){
+  var el=e.target;
+  if(el.getAttribute('data-chk')){
+    var id=el.getAttribute('data-chk');
+    S[id+'_chk']=Array.prototype.map.call(main.querySelectorAll('[data-chk="'+id+'"]:checked'),function(x){return x.value;});
+    salvar();
+  } else if(el.id==='consent'){
+    S.consent=el.checked; salvar();
+    var be=document.getElementById('btEnviar'); if(be) be.classList.toggle('off',!S.consent);
+  }
+});
+window.addEventListener('pagehide',salvar);
+
+render();
+})();
+</script>
+</body>
+</html>
